@@ -6,7 +6,7 @@ Di dalam repositori ini terdapat kumpulan hasil kerja pengolahan dokumen menggun
 
 ---
 
-## 👤 Identitas Mahasiswa
+## Identitas Mahasiswa
 * **Nama:** Afa'iz Raditya Kharisna Ilham
 * **NIM:** 25030630102
 * **Program Studi:** Matematika S1 — Universitas Negeri Yogyakarta
@@ -14,7 +14,7 @@ Di dalam repositori ini terdapat kumpulan hasil kerja pengolahan dokumen menggun
 
 ---
 
-## 📁 Struktur Isi Repositori
+## Struktur Isi Repositori
 Sesuai dengan ketentuan tugas, repositori ini memuat beberapa jenis file berikut:
 1. **File Notebook EMT (`.en`)**: File sumber hasil praktikum dan perhitungan menggunakan Euler Math Toolbox.
 2. **Folder `Images/`**: Kumpulan file gambar dan grafik pendukung yang dihasilkan dari EMT maupun ilustrasi dokumen.
@@ -24,7 +24,7 @@ Sesuai dengan ketentuan tugas, repositori ini memuat beberapa jenis file berikut
 
 ---
 
-## 📄 Daftar File PDF Hasil Akhir
+## Daftar File PDF Hasil Akhir
 Berikut adalah tautan langsung menuju seluruh dokumen PDF hasil akhir yang telah dikerjakan *(klik pada judul untuk membuka/mengunduh file)*:
 
 * **[1. Pekan 2: Pengenalan Software Euler Math Toolbox](./TugasApkom2Afa'iz25030630102.pdf)** — *Praktikum EMT pada Pekan 2 membahas pengenalan perangkat lunak Euler Math Toolbox (EMT) sebagai alat bantu dalam menyelesaikan permasalahan matematika. Materi mencakup pengenalan antarmuka, perintah dasar, operasi aritmetika, variabel, serta fungsi dalam EMT. Praktikum ini bertujuan untuk memahami penggunaan dasar EMT dalam melakukan perhitungan matematika secara efektif dan sistematis.*
