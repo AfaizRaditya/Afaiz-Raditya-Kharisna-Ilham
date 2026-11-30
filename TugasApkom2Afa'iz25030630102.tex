@@ -1,0 +1,432 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage{eumat}
+
+\begin{document}
+\begin{eulernotebook}
+\eulerheading{Penggunaan EMT Pada Aljabar}
+\eulersubheading{Pendahuluan}
+\begin{eulercomment}
+Euler Math Toolbox (EMT) merupakan perangkat lunak komputasi
+matematika yang menggabungkan dua kekuatan utama: mesin numerik Euler
+dan Sistem Aljabar Komputer (CAS) Maxima. Kombinasi ini menjadikan EMT
+sebagai sarana yang sangat efektif untuk mempelajari, mengeksplorasi,
+dan menyelesaikan berbagai permasalahan aljabar—mulai dari
+penyederhanaan bentuk aljabar dasar, penyelesaian persamaan, hingga
+operasi matriks pada aljabar linier.\\
+Rangkuman materi ini disusun sebagai panduan praktis untuk memahami
+sintaks, fungsi, serta penerapan langsung EMT dalam topik-topik utama
+aljabar.
+\end{eulercomment}
+\eulersubheading{Fungsi Utama EMT dalam Aljabar}
+\begin{eulercomment}
+1. Komputasi Simbolik (Sistem Aljabar Komputer / CAS)\\
+Menggunakan integrasi Maxima untuk menyederhanakan bentuk aljabar,
+mengekspansi perkalian suku, dan melakukan faktorisasi polinomial.
+
+2. Penyelesaian Persamaan \& Pertidaksamaan\\
+Menentukan akar-akar persamaan aljabar (linier, kuadrat, polinomial
+derajat tinggi, maupun non-linier) secara eksak maupun numerik.
+
+3. Operasi Vektor dan Matriks (Aljabar Linier)\\
+Menghitung operasi matriks dasar (penjumlahan, perkalian), determinan,
+invers, nilai eigen/vektor eigen, hingga penyelesaian Sistem Persamaan
+Linier (SPL).
+
+4. Visualisasi Grafik\\
+Membuat plot kurva 2D dan permukaan 3D dari fungsi aljabar secara
+presisi.
+\end{eulercomment}
+\eulersubheading{1. Komputasi Simbolik (Sistem Aljabar Komputer / CAS)}
+\begin{eulercomment}
+Pada modul ini, Euler Math Toolbox (EMT) memanfaatkan integrasi penuh
+mesin Maxima untuk melakukan manipulasi bentuk aljabar secara presisi
+tanpa pembulatan desimal.
+
+Fungsi Utama
+
+- Menyederhanakan Ekspresi (Simplify): Menggabungkan suku-suku
+sejenis, memfaktorkan penyebut/pembilang, serta membatalkan faktor
+yang sama pada pecahan aljabar.
+
+- Mengekspansi Suku (Expand): Mengalikan kurung atau menjabarkan
+perpangkatan suku aljabar.
+
+- Memfaktorkan Polinomial (Factor): Mengubah bentuk penjumlahan
+polinomial menjadi bentuk perkalian faktor-faktor primanya.
+
+- Substitusi Nilai (Substitute): Mengganti variabel tertentu dalam
+ekspresi aljabar dengan nilai atau variabel lain.
+
+\end{eulercomment}
+\eulersubheading{Sintaks dan Contoh Perintah}
+\begin{eulercomment}
+Catatan: Untuk menjalankan perintah simbolik Maxima di EMT, karakter
+pembuka \textgreater{}\& digunakan pada baris perintah.
+
+a. Menyederhanakan Pecahan
+\end{eulercomment}
+\begin{eulerprompt}
+>&ratsimp((x^2 - 1)/(x - 1))
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  x + 1
+  
+\end{euleroutput}
+\begin{eulercomment}
+b. Ekspansi Suku
+\end{eulercomment}
+\begin{eulerprompt}
+>&expand((a + b)^3)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                         3        2      2      3
+                        b  + 3 a b  + 3 a  b + a
+  
+\end{euleroutput}
+\begin{eulercomment}
+c. Faktorisasi Polinomial
+\end{eulercomment}
+\begin{eulerprompt}
+>&factor(x^2 - 5*x + 6)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             (x - 3) (x - 2)
+  
+\end{euleroutput}
+\begin{eulercomment}
+d. Substitusi Variabel
+\end{eulercomment}
+\begin{eulerprompt}
+>&subst(x=2, x^2 + 3*x + 1)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    11
+  
+\end{euleroutput}
+\begin{eulercomment}
+e. Pemfaktoran Bentuk Khusus \& Pecahan Parsial
+\end{eulercomment}
+\begin{eulerprompt}
+>&partfrac((x + 2)/(x^2 - 1), x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              3           1
+                          --------- - ---------
+                          2 (x - 1)   2 (x + 1)
+  
+\end{euleroutput}
+\begin{eulercomment}
+f. Penyelesaian Matriks Secara Simbolik
+\end{eulercomment}
+\begin{eulerprompt}
+>&matrix([a, b], [c, d])^--1
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                 [ a  b ]
+                                 [      ]
+                                 [ c  d ]
+  
+\end{euleroutput}
+\begin{eulercomment}
+g. Limit Aljabar
+\end{eulercomment}
+\begin{eulerprompt}
+>&limit((x^2 - 4)/(x - 2), x, 2)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    4
+  
+\end{euleroutput}
+\begin{eulercomment}
+h. Turunan Aljabar
+\end{eulercomment}
+\begin{eulerprompt}
+>&diff(x^3 - 2*x + 5, x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    2
+                                 3 x  - 2
+  
+\end{euleroutput}
+\eulersubheading{2. Penyelesaian Persamaan & Pertidaksamaan}
+\begin{eulercomment}
+Di samping manipulasi ekspresi, EMT dapat menemukan solusi dari
+berbagai bentuk persamaan matematika—mulai dari nilai eksak
+(menggunakan Maxima/CAS) hingga pendekatan numerik presisi tinggi
+(menggunakan mesin Euler).
+
+Fungsi Utama
+
+- Penyelesaian Eksak (solve): Mencari solusi variabel dalam bentuk
+pecahan, pecahan radikal (akar), atau simbolik.
+
+- Penyelesaian Numerik (solve / fsolve): Mencari akar-akar nilai riil
+atau desimal dari persamaan kompleks/transendental yang sulit
+diselesaikan secara analitik.
+
+- Penyelesaian Sistem Persamaan (solve): Menemukan himpunan
+penyelesaian dari dua atau lebih persamaan aljabar secara serentak.
+
+- Pertidaksamaan: Menentukan interval nilai variabel yang memenuhi
+kondisi pertidaksamaan.
+
+\end{eulercomment}
+\eulersubheading{Sintaks dan Contoh Perintah}
+\begin{eulercomment}
+Catatan: Untuk menjalankan perintah simbolik Maxima di EMT, karakter
+pembuka \textgreater{}\& digunakan pada baris perintah.
+
+a. Persamaan Kuadrat (Eksak)
+\end{eulercomment}
+\begin{eulerprompt}
+>&solve(x^2 - 4*x + 3 = 0, x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                              [x = 3, x = 1]
+  
+\end{euleroutput}
+\begin{eulercomment}
+b. Persamaan Polinomial Berderajat Tinggi
+\end{eulercomment}
+\begin{eulerprompt}
+>&solve(x^3 - 6*x^2 + 11*x - 6 = 0, x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                          [x = 1, x = 2, x = 3]
+  
+\end{euleroutput}
+\begin{eulercomment}
+c. Penyelesaian Numerik (Desimal)
+\end{eulercomment}
+\begin{eulerprompt}
+>p &= x^3 - x - 1;
+>solve(p, 1)
+\end{eulerprompt}
+\begin{euleroutput}
+  1.32471795724
+\end{euleroutput}
+\begin{eulercomment}
+d. Sistem Persamaan Linear Dua Variabel (SPLDV)
+\end{eulercomment}
+\begin{eulerprompt}
+>&solve([2*x + y = 7, x - y = 2], [x, y])
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             [[x = 3, y = 1]]
+  
+\end{euleroutput}
+\eulersubheading{3. Operasi Vektor dan Matriks (Aljabar Linier)}
+\begin{eulercomment}
+Dalam Aljabar Linier, EMT dapat mengolah vektor dan matriks secara
+numerik maupun simbolik. Perangkat lunak ini mendukung pembuatan
+matriks, operasi aritmatika matriks, hingga transformasi dan analisis
+nilai matriks tingkat lanjut.
+
+\end{eulercomment}
+\eulersubheading{3.1. Membuat dan Menampilkan Matriks/Vektor}
+\begin{eulercomment}
+a. Baris Vektor / Matriks: Elemen dipisahkan dengan koma (,),
+sedangkan baris dipisahkan dengan titik koma (;).
+
+b. Sintaks Dasar:
+
+b.1 Membuat Matriks A
+\end{eulercomment}
+\begin{eulerprompt}
+>A = [1, 2; 3, 4]
+\end{eulerprompt}
+\begin{euleroutput}
+              1             2 
+              3             4 
+\end{euleroutput}
+\begin{eulercomment}
+b.2 Membuat Vektor Baris v
+\end{eulercomment}
+\begin{eulerprompt}
+>v = [1, 3, 5]
+\end{eulerprompt}
+\begin{euleroutput}
+  [1,  3,  5]
+\end{euleroutput}
+\begin{eulercomment}
+b.3 Membuat Vektor Kolom v
+\end{eulercomment}
+\begin{eulerprompt}
+>v = [1; 3; 5]
+\end{eulerprompt}
+\begin{euleroutput}
+              1 
+              3 
+              5 
+\end{euleroutput}
+\begin{eulercomment}
+c. Matriks Khusus
+
+c.1 Membuat matriks identitas ordo n*n
+\end{eulercomment}
+\begin{eulerprompt}
+>eye(3)
+\end{eulerprompt}
+\begin{euleroutput}
+              1             0             0 
+              0             1             0 
+              0             0             1 
+\end{euleroutput}
+\begin{eulercomment}
+c.2 Membuat matriks nol ukuran m*n
+\end{eulercomment}
+\begin{eulerprompt}
+>zeros(3,3)
+\end{eulerprompt}
+\begin{euleroutput}
+              0             0             0 
+              0             0             0 
+              0             0             0 
+\end{euleroutput}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{3.2 Operasi Dasar Vektor dan Matriks}
+\begin{eulercomment}
+a. Penjumlahan atau Pengurangan
+\end{eulercomment}
+\begin{eulerprompt}
+>& A + B
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  B + A
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>& A - B
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  A - B
+  
+\end{euleroutput}
+\begin{eulercomment}
+b. Perkalian Matriks
+\end{eulercomment}
+\begin{eulerprompt}
+>& A . B
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                  A . B
+  
+\end{euleroutput}
+\begin{eulercomment}
+c. Transpose Matriks
+\end{eulercomment}
+\begin{eulerprompt}
+>& transpose(A)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                               transpose(A)
+  
+\end{euleroutput}
+\begin{eulercomment}
+d. Determinan Matriks
+\end{eulercomment}
+\begin{eulerprompt}
+>& det(A)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             %determinant(A)
+  
+\end{euleroutput}
+\begin{eulercomment}
+e. Invers Matriks
+\end{eulercomment}
+\begin{eulerprompt}
+>& A^--1
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    A
+  
+\end{euleroutput}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{3.3 Penyelesaian Sistem Persamaan Linier (SPL)}
+\begin{eulercomment}
+EMT menyediakan cara yang sangat ringkas untuk menyelesaikan SPL
+bentuk Ax=b:
+
+a. Pendekatan Numerik (Operator Pembagian Kiri \textbackslash{}):\\
+\end{eulercomment}
+\begin{eulerttcomment}
+   Contoh:
+\end{eulerttcomment}
+\begin{eulerprompt}
+>A = [2, 3; 1, -2];
+>b = [8; -3];
+>x = A \(\backslash\) b
+\end{eulerprompt}
+\begin{euleroutput}
+              1 
+              2 
+\end{euleroutput}
+\begin{eulercomment}
+b. Pendekatan Simbolik (Eliminasi Gauss-Jordan):
+\end{eulercomment}
+\begin{eulerprompt}
+>&linsolve([x+2*y+3*z=9, 2*x-y+z=8, 3*x+y-z=3], [x,y,z])
+
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                             11        4      14
+                        [x = --, y = - -, z = --]
+                             5         5      5
+  
+\end{euleroutput}
+\begin{eulercomment}
+\end{eulercomment}
+\eulersubheading{4. Visualisasi Grafik Fungsi Aljabar}
+\begin{eulercomment}
+EMT memiliki mesin grafik bawaan yang memungkinkan representasi visual
+ekspresi aljabar dalam 2D maupun 3D secara presisi, baik secara
+numerik maupun simbolik.
+
+a. Plot Grafik 2D\\
+\end{eulercomment}
+\begin{eulerttcomment}
+   Fungsi (plot2d) digunakan untuk menggambar kurva aljabar pada 
+   bidang Kartesius dua dimensi.
+\end{eulerttcomment}
+\begin{eulercomment}
+Contoh:
+\end{eulercomment}
+\begin{eulerprompt}
+>plot2d(["x^2", "2*x + 1"], -2, 2)
+\end{eulerprompt}
+\begin{eulercomment}
+b. Plot Grafik 3D (plot3d)\\
+\end{eulercomment}
+\begin{eulerttcomment}
+   Fungsi plot3d digunakan untuk memvisualisasikan permukaan aljabar 
+   dua variabel z = f(x, y).
+\end{eulerttcomment}
+\begin{eulercomment}
+Contoh:
+\end{eulercomment}
+\begin{eulerprompt}
+>plot3d("x^2 + y^2", xmin=-2, xmax=2, ymin=-2, ymax=2)
+\end{eulerprompt}
+\end{eulernotebook}
+\end{document}
